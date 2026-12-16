@@ -102,6 +102,7 @@ main > .wrap + .wrap { margin-top: 2.75rem; }
 .project-heading a { font: 500 0.85rem/1.3 var(--sans); letter-spacing: normal; text-transform: none; }
 .project { padding-block: 0.25rem 0; align-items: center; }
 .project img { object-position: right; background: #06141b; }
+.project h3 { text-wrap: balance; }
 .project p { text-wrap: pretty; }
 .project h3 a, .project-entry h2 a { color: var(--text); }
 .project-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 0.9rem; font-weight: 500; }
