@@ -54,6 +54,7 @@ img { max-width: 100%; height: auto; display: block; }
 .site-header nav { display: flex; gap: 1.25rem; font-size: 0.9rem; }
 .site-header nav a { color: var(--muted); }
 .site-header nav a:hover { color: var(--text); text-decoration: none; }
+.site-header nav a[aria-current] { color: var(--accent); }
 
 /* Hero */
 .hero {
@@ -89,13 +90,37 @@ main > .wrap + .wrap { margin-top: 2.75rem; }
 .timeline strong { font-weight: 500; }
 .timeline p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.95rem; }
 
-/* News */
+/* News and personal projects */
 .post { display: grid; grid-template-columns: 180px 1fr; gap: 1.75rem; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
 .post:last-child { border-bottom: 0; }
 .post img { border-radius: 8px; width: 180px; aspect-ratio: 1; object-fit: cover; background: #fff; }
-.post time { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.02em; }
+.post time, .project-entry time { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.02em; }
 .post h3 { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; line-height: 1.25; margin: 0.2rem 0 0.5rem; }
 .post p { margin: 0 0 0.75rem; }
+.project-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.project-heading h2 { font: inherit; margin: 0; }
+.project-heading a { font: 500 0.85rem/1.3 var(--sans); letter-spacing: normal; text-transform: none; }
+.project { padding-block: 0.25rem 0; align-items: center; }
+.project img { object-position: right; background: #06141b; }
+.project p { text-wrap: pretty; }
+.project h3 a, .project-entry h2 a { color: var(--text); }
+.project-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 0.9rem; font-weight: 500; }
+
+/* Projects index */
+.projects { padding-top: 3rem; }
+.projects h1 { margin-bottom: 1.5rem; }
+.project-entry {
+  display: grid; grid-template-columns: 19fr 21fr; align-items: center; gap: 2.75rem;
+  border-top: 1px solid var(--rule); padding-top: 2rem;
+}
+.project-entry + .project-entry { margin-top: 2rem; }
+.project-entry img { width: 100%; border-radius: 10px; }
+/* Frame Lantern Round alone on wide screens and both watches on phones. */
+.project-entry .watch-cover { aspect-ratio: 4 / 5; object-fit: cover; object-position: right; }
+.project-entry h2 { font: 500 2.1rem/1.18 var(--serif); text-wrap: balance; margin: 0.7rem 0; }
+.project-entry p { font: 400 1.2rem/1.5 var(--serif); margin: 1rem 0; text-wrap: pretty; }
+.project-entry p + p { text-wrap: balance; }
+.project-entry .project-links { margin-top: 1.5rem; }
 
 /* Publications */
 .pub-group { font-family: var(--serif); font-weight: 500; font-size: 1.25rem; margin: 2rem 0 0.5rem; }
@@ -123,6 +148,21 @@ pre {
   .portrait { width: 140px; }
   h1 { font-size: 2.1rem; }
   .timeline li { grid-template-columns: 1fr; gap: 0; }
+  .project-heading a { padding-block: 0.4rem; margin-block: -0.4rem; }
+  .project-links a { padding-block: 0.2rem; }
+  .projects { padding-top: 2rem; }
+  .projects h1 { margin-bottom: 1.2rem; }
+  .project-entry { grid-template-columns: 1fr; gap: 1.25rem; padding-top: 1.5rem; }
+  .project-entry .watch-cover { aspect-ratio: 1280 / 688; }
+  .project-entry h2 { font-size: 1.65rem; }
   .post { grid-template-columns: 1fr; gap: 1rem; }
   .post img { width: 100%; aspect-ratio: 16 / 9; }
+}
+@media (max-width: 510px) {
+  html { scroll-padding-top: 6.75rem; }
+  .header-inner { height: auto; flex-direction: column; align-items: flex-start; gap: 0.25rem; padding-block: 0.5rem; }
+  .site-header nav { width: 100%; justify-content: space-between; gap: 0.25rem 0.5rem; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two watches in the Game of Life · Paul Merolla</title>
+  <meta name="author" content="Paul Merolla">
+  <meta name="description" content="I spent a year wiring up a watch in Conway’s Game of Life. Then OpenAI’s Astra found a beautiful way to make the 12 light up at noon.">
+  <link rel="canonical" href="https://paulmerolla.com/projects/watch-life/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://paulmerolla.com/projects/watch-life/">
+  <meta property="og:title" content="Two watches in the Game of Life">
+  <meta property="og:description" content="I didn’t think AI could build a watch in Conway’s Game of Life. Then I saw how it made the 12 light up at noon.">
+  <meta property="og:image" content="https://paulmerolla.com/projects/watch-life/cover.jpg">
+  <meta property="og:image:alt" content="Lantern Round at 11:59. Gold rings mark 11, 5 and 9 on three circular dials made of Game of Life cells.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../img/favicon.png">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="watch.css">
+  <script src="watch.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../">Paul Merolla</a>
+    <nav>
+      <a href="../" aria-current="true">Projects</a>
+      <a href="../../#news">News</a>
+      <a href="../../#work">Experience</a>
+      <a href="../../#publications">Publications</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="story">
+    <header>
+      <div class="byline">
+        <a href="../">Personal projects</a>
+        <time datetime="2026-12-14">December 14, 2026</time>
+      </div>
+      <h1>Two watches in the <span>Game of Life</span></h1>
+    </header>
+
+    <figure class="opening">
+      <a class="instrument" href="watch-life-and-lantern.png" title="View both watches at full resolution">
+        <div class="views" aria-hidden="true">
+          <span>Watch Life</span>
+          <span>Lantern Round</span>
+        </div>
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="8" cy="8" r="6"/>
+          <path d="M12.5 12.5 18 18M5.5 8h5M8 5.5v5"/>
+        </svg>
+        <img src="watch-life-and-lantern.webp" width="1280" height="688" fetchpriority="high" alt="Watch Life on the left marks 11 with a stream of gold gliders and the minutes with a nearly full diamond. On the right, Lantern Round lights up 11, 5 and 9 on three circular dials. The ring over 30 marks the second half of the minute.">
+      </a>
+      <figcaption><span>Both read 11:59. Mine took a year.</span> <span>AI built the other in a few days.</span></figcaption>
+    </figure>
+
+    <p>Back in the pre-AI era, I spent an embarrassing amount of time building a functional clock in Conway’s Game of Life (GoL). I called it <a href="https://github.com/pmerolla/watch-life">Watch Life</a>. The hard part was squeezing the whole thing into 640 × 640 cells so you could see the clock and all its inner workings on one screen.</p>
+
+    <p>The hour markers are the heart of my design. How does the 12 know it’s noon?</p>
+
+    <p>I wired four glider guns to fire every 216,000 steps. At 60 frames per second, that’s exactly one hour. Each five-cell glider splits three ways, so every hour marker gets a control pulse that triggers a glider latch. At noon, one pulse resets the latch at 11 and another sets the latch at 12, unleashing a stream of gliders around the 12.</p>
+
+    <figure id="hours">
+      <div class="instrument">
+        <video controls muted playsinline preload="none" width="1344" height="1008" poster="hour-change.webp" aria-label="The original watch changes from 11 to 12 at three times normal speed" aria-describedby="hour-caption">
+          <source src="hour-change.mp4" type="video/mp4">
+          <a href="hour-change.mp4">Watch 11 turn to 12</a>
+        </video>
+        <video hidden muted playsinline preload="none" width="1344" height="1008" poster="missed-pulse.webp" src="missed-pulse.mp4" aria-label="The same simulation with one glider removed. The 11 stays lit." aria-describedby="hour-caption"></video>
+        <div class="transport" hidden>
+          <button type="button" aria-label="Play the hour change">Play</button>
+          <input type="range" min="0" max="651" value="0" aria-label="Progress through the hour change">
+          <label><input type="checkbox" checked>Hour pulse</label>
+        </div>
+      </div>
+      <figcaption id="hour-caption" aria-live="polite">Follow the pale green glider from the upper left to 11, 12 and 1. The latch remembers one bit, enough to keep the gold gliders streaming around 12 for an hour.</figcaption>
+    </figure>
+    <noscript><p><a href="missed-pulse.mp4">Remove the first glider</a> and the latch keeps 11 lit.</p></noscript>
+
+    <p>To show the minutes, I had to resort to a clever trick called <a href="https://github.com/pmerolla/watch-life#inner-dial-design">phase precession</a>. I wired one glider gun to set a latch and a slightly slower one to reset it. As the guns drift out of phase, the latch lets through a longer stream of gliders each time. That’s my minute hand.</p>
+
+    <figure id="first-watch">
+      <div class="instrument dial">
+        <div class="views">
+          <div>
+            <span>Watch Life</span>
+            <img src="watch-overview.webp" width="672" height="672" loading="lazy" alt="The full watch. The diamond in the center outlines the inner dial.">
+          </div>
+          <div>
+            <span>Inner dial</span>
+            <video controls muted playsinline preload="none" width="1024" height="1024" poster="inner-dial.webp" aria-label="A quarter hour on the inner dial in 14 seconds" aria-describedby="minute-caption">
+              <source src="inner-dial.mp4" type="video/mp4">
+              <a href="inner-dial.mp4">Watch the minute hand grow</a>
+            </video>
+          </div>
+        </div>
+        <div class="moments" role="group" aria-label="Pause the inner dial at a minute in the quarter hour" hidden>
+          <button type="button" value="30">1 min</button>
+          <button type="button" value="180">4 min</button>
+          <button type="button" value="330">7 min</button>
+          <button type="button" value="480">10 min</button>
+          <button type="button" value="630">13 min</button>
+        </div>
+        <div class="transport" hidden>
+          <button type="button">Play</button>
+          <input type="range" min="0" max="839" value="0" aria-label="Progress through the inner dial video">
+          <span aria-hidden="true">0:00 / 0:14</span>
+        </div>
+      </div>
+      <figcaption id="minute-caption">
+        <span>A quarter hour in 14 seconds. The clip samples the same half second of successive 36-second cycles. Each time, the latch stays open 90 steps longer, enough for three more gold gliders. <a href="inner-dial.mp4">View full size</a></span>
+      </figcaption>
+    </figure>
+
+    <h2>Could AI build one?</h2>
+    <p>Every so often, I’d test a new AI model to see if it could build a working timepiece in GoL. Most struggled just to fit a few patterns together in such a tight space.</p>
+
+    <p>Until I tried Astra a few weeks ago.</p>
+
+    <p>Starting with my code, OpenAI’s <a href="https://developers.openai.com/api/docs/models/gpt-6.2-astra">GPT-6.2 Astra</a> designed <em>Lantern</em>, a three-dial watch that fits the 466 × 624 cells on my e‑ink screen.</p>
+
+    <p>Astra’s answer to the noon question is brilliant. It let the timing of the glider guns do the counting. One glider passes above 12 every three hours, another every four. At noon they collide, leaving four blinkers in a ring called a <a href="https://conwaylife.com/wiki/Traffic_light">traffic light</a>. That ring <em>is</em> the hour marker.</p>
+
+    <figure id="collision">
+      <div class="instrument">
+        <div class="crossing" data-hour="12">
+          <svg viewBox="-48 -22 97 56" role="img" aria-labelledby="signal-title signal-desc">
+            <title id="signal-title">How Lantern Round marks 12</title>
+            <desc id="signal-desc">Two gliders approach on diagonal paths above the numeral. Their collision at noon leaves four blinkers. Another glider clears them at one.</desc>
+            <path class="lane three" d="M-15-15 16 16"/>
+            <path class="lane four" d="M13-17 -18 14"/>
+            <path class="lane clear" d="M22 18 -3 -7"/>
+            <circle class="target" cx=".5" cy=".5" r="5.9"/>
+            <!-- The pointer and block numerals from the Life pattern. -->
+            <path class="engraving" d="M-2 9h2v1h-2zM1 9h2v1H1zM-1 10h1v2h-1zM1 10h1v2H1zM0 12h1v1H0z
+              M-8 15h2v2h-2zM-8 18h2v2h-2zM-8 21h2v2h-2zM-8 24h2v2h-2zM-8 27h2v2h-2z
+              M-2 15h2v2h-2zM2 15h2v2H2zM6 15h2v2H6zM6 18h2v2H6zM-2 21h2v2h-2zM2 21h2v2H2zM6 21h2v2H6zM-2 24h2v2h-2zM-2 27h2v2h-2zM2 27h2v2H2zM6 27h2v2H6z"/>
+            <path class="signal"/>
+            <path class="lamp" d="M-1-3h3v1h-3zM-3-1h1v3h-1zM3-1h1v3H3zM-1 3h3v1h-3z"/>
+          </svg>
+          <span class="three">Every 3 hours</span>
+          <span class="four">Every 4 hours</span>
+          <span class="clear">At 1 pm</span>
+        </div>
+        <div class="moments" role="group" aria-label="Replay a glider arrival above 12" hidden>
+          <button type="button" value="3">3 am</button>
+          <button type="button" value="4">4 am</button>
+          <button type="button" value="12" aria-pressed="true">Noon</button>
+          <button type="button" value="13">1 pm</button>
+        </div>
+        <div class="transport" hidden>
+          <button type="button">Replay</button>
+          <input type="range" min="0" max="112" value="112" aria-label="Step through the glider reaction">
+          <span>Slow motion</span>
+        </div>
+      </div>
+      <figcaption aria-live="polite">At noon both gliders arrive together. The ring stays lit for an hour, until a third glider erases it.</figcaption>
+    </figure>
+
+    <p>On the two minute dials, gliders meet at fixed points above each digit. The left dial counts by tens and the right by ones.</p>
+
+    <p>I asked <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">GPT-6.3 Astra</a> to make Lantern easier to read. On its own, it ran Life, studied images of the face and revised the code over and over. It shortened the glider paths and replaced the diagonal seconds display with a ring that jumps between two windows every 30 seconds.</p>
+
+    <p>I plugged in the screen. It worked!</p>
+
+    <p>Then I got picky. Could it make the minute dials round? I didn’t think there was room. Each dot on the rim is a block of four live cells, and one misplaced block can stop a glider.</p>
+
+    <p>Astra rerouted the gliders to fit 158 of those blocks. Over 12 simulated hours, every marker on <em>Lantern Round</em> switched on and off at exactly the same steps as before.</p>
+
+    <figure id="film">
+      <video controls playsinline preload="none" loading="lazy" width="1920" height="1080"
+             src="lantern-round.mp4" poster="cover.jpg"
+             data-portrait-src="lantern-round-vertical.mp4" data-portrait-poster="cover-vertical.jpg"
+             aria-label="Lantern Round, a 53-second simulation showing how the watch works">
+        <track kind="captions" src="lantern-round.vtt" data-portrait="lantern-round-vertical.vtt" srclang="en" label="English">
+        <a href="lantern-round.mp4">Play the film</a>
+      </video>
+      <figcaption>
+        <span>At 11:59, gold rings mark 11, 5 and 9.</span>
+        <a href="lantern-round.mp4">MP4 · 53 seconds</a>
+      </figcaption>
+    </figure>
+
+    <p>After a year of wiring up gliders, I didn’t think AI could do this. I was wrong. And I think it’s prettier than mine.</p>
+
+    <details class="mechanism">
+      <summary>Why every twelve hours?</summary>
+      <p>Start at midnight and follow the two paths above 12. The first time both rows have a glider in the same column is noon.</p>
+
+      <table class="timing" aria-label="Glider arrivals above the 12, starting at midnight">
+        <thead>
+          <tr>
+            <th scope="col">Hour</th>
+            <th scope="col">1</th><th scope="col">2</th><th scope="col">3</th>
+            <th scope="col">4</th><th scope="col">5</th><th scope="col">6</th>
+            <th scope="col">7</th><th scope="col">8</th><th scope="col">9</th>
+            <th scope="col">10</th><th scope="col">11</th><th scope="col">12</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Every 3 h</th>
+            <td></td><td></td><td aria-label="Glider"></td>
+            <td></td><td></td><td aria-label="Glider"></td>
+            <td></td><td></td><td aria-label="Glider"></td>
+            <td></td><td></td><td aria-label="Glider"></td>
+          </tr>
+          <tr>
+            <th scope="row">Every 4 h</th>
+            <td></td><td></td><td></td><td aria-label="Glider"></td>
+            <td></td><td></td><td></td><td aria-label="Glider"></td>
+            <td></td><td></td><td></td><td aria-label="Glider"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>The other eleven intersections use the same two periods. Shifting the arrival times gives each numeral its own hour.</p>
+
+      <p>The FPGA driving my screen has no idea what time it is. It just applies Life’s rules 30 times a second. In simulation, all 720 minutes came up in order. After 12 hours and 1,296,000 steps, every cell was back where it started.</p>
+    </details>
+
+    <details class="mechanism">
+      <summary>Compare the two versions of Lantern</summary>
+      <figure class="comparison">
+        <div class="face-labels"><span>Lantern · 6.2</span><span>Lantern Round · 6.3</span></div>
+        <a href="lantern-faces.png">
+          <img src="lantern-faces.png" loading="lazy" width="2836" height="1872" alt="At 3:47:35, the original Lantern has diagonal glider tracks between the dials. Lantern Round has two circular minute dials and two windows marked 00 and 30.">
+        </a>
+        <figcaption>Both watches at 3:47:35, with three pixels per cell. On the right, the smaller minute dial holds six digits and the larger one holds ten. The ring over 30 marks the second half of the minute.</figcaption>
+      </figure>
+      <p>On the lower right dial, there’s a pause between one ring disappearing and the next forming. Astra 6.3 split the ten digits into two groups so the gliders had less distance to travel. Over 12 simulated hours, the average pause fell from 14 seconds to 5.</p>
+    </details>
+  </article>
+</main>
+
+<footer class="wrap site-footer">
+  <p>© Paul Merolla · <a href="mailto:pmerolla@gmail.com">pmerolla@gmail.com</a></p>
+</footer>
+
+</body>
+</html>

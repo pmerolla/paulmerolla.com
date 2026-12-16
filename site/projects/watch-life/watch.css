@@ -1,0 +1,199 @@
+.story {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding-top: 3rem;
+  font: 400 1.25rem/1.5 var(--serif);
+}
+.byline, figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  color: var(--muted);
+  font: 400 0.85rem/1.55 var(--sans);
+}
+.byline { margin-bottom: 1.25rem; }
+.story h1 { text-wrap: balance; }
+.story h1 span, .story p a { white-space: nowrap; }
+.story h2 { font: 500 1.75rem/1.2 var(--serif); margin: 2.25rem 0 0.75rem; text-wrap: balance; }
+.story p { margin: 0 0 1rem; text-wrap: pretty; }
+.story header { margin-bottom: 1.25rem; }
+.story p a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.story p a:hover { color: var(--text); }
+.story code { font: 0.82em ui-monospace, Menlo, monospace; }
+
+.story figure { margin: 1.5rem 0; }
+.story figcaption { margin-top: 0.55rem; text-wrap: pretty; }
+#film figcaption { text-wrap: balance; }
+#film video { width: 100%; height: auto; display: block; border-radius: 10px; background: #06141b; }
+/* Leave room for the sticky header and caption when jumping to the film. */
+#film video.vertical-film { max-width: clamp(14rem, calc(56.25svh - 6.25rem), 26rem); margin-inline: auto; }
+#film video.vertical-film::cue { font-size: clamp(11px, min(3.5vw, 1.65svh), 15px); }
+
+.instrument {
+  color-scheme: dark;
+  color: #d6e3e5;
+  background: #07161c;
+  border-radius: 10px;
+  overflow: hidden;
+  font: 500 0.875rem/1.4 var(--sans);
+}
+.instrument video:not([hidden]) { width: 100%; height: auto; display: block; cursor: pointer; }
+.transport:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.55rem 0.85rem;
+}
+.instrument button {
+  cursor: pointer;
+  color: inherit;
+  background: none;
+  font: inherit;
+  border-radius: 6px;
+  border: 0;
+  min-height: 44px;
+}
+.transport button { width: 5.25rem; color: #07161c; background: #ffcc81; }
+.transport button:hover { background: #ffddaa; }
+.transport span { color: #afc6ce; white-space: nowrap; font-size: 0.8rem; }
+.transport input[type="range"] { margin: 0; flex: 1; min-width: 0; height: 36px; cursor: pointer; accent-color: #ffcc81; }
+.transport label { display: flex; align-items: center; gap: 0.4rem; min-height: 44px; cursor: pointer; }
+.transport input[type="checkbox"] { margin: 0; width: 18px; height: 18px; cursor: inherit; accent-color: #8be5d4; }
+.instrument :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.moments:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  padding: 0 0.85rem;
+  gap: 4px;
+}
+.moments button { background: #132a32; }
+.moments button:hover { background: #213b43; }
+.moments button[aria-pressed="true"] { color: #07161c; background: #8be5d4; }
+.crossing { position: relative; }
+.crossing svg { width: 100%; display: block; }
+.crossing .lane { fill: none; stroke: #59b7ab; stroke-width: 0.22; stroke-dasharray: 0.65 0.85; }
+.crossing .target { fill: #ffce7b0d; stroke: #ffce7b77; stroke-width: 0.17; }
+.crossing .engraving { fill: #fff7dc; }
+.crossing .lamp { fill: #ffe08c; filter: drop-shadow(0 0 1px #ffad27); }
+.crossing .signal { fill: #a1ffeb; filter: drop-shadow(0 0 0.8px #58ebd2); }
+.crossing span { position: absolute; color: #91e8d8; }
+.crossing span.three { top: 13%; right: 68%; }
+.crossing span.four { top: 6%; left: 66%; }
+.crossing span.clear { left: 76%; top: 69%; }
+.crossing .clear, .crossing[data-hour="13"] :is(.three,.four) { display: none; }
+.crossing[data-hour="13"] .clear { display: block; }
+.crossing[data-hour="3"] .four, .crossing[data-hour="4"] .three { opacity: 0.64; }
+
+/* A still of the whole watch beside the filmed inner dial. */
+.views, .face-labels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: center;
+}
+.views { padding: 0.85rem 0 0.45rem; }
+.views span {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #afc6ce;
+}
+.views img { width: 100%; }
+.dial .moments:not([hidden]) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.dial .moments button { padding: 0; }
+.dial .transport span { font-variant-numeric: tabular-nums; }
+#minute-caption a { white-space: nowrap; }
+
+.story .opening { margin-inline: max(-4rem, 50% - 50vw + 1.25rem); }
+.opening a { display: block; position: relative; cursor: zoom-in; text-decoration: none; }
+/* Each name sits over the center of its dial at the same scale per cell. */
+.opening .views { grid-template-columns: 9fr 7fr; padding: 0.9rem 0 0; }
+.opening .views span { margin: 0; color: #dae6e8; }
+.opening svg { position: absolute; top: 0.85rem; right: 0.85rem; color: #afc6ce; }
+.opening a:hover svg, .opening a:focus-visible svg { color: white; }
+.opening figcaption {
+  display: block;
+  margin-top: 0.85rem;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--text);
+  font: 400 1.2rem/1.4 var(--serif);
+}
+.opening figcaption span { display: inline-block; }
+@media (max-height: 740px) {
+  .story .opening { margin-inline: 0; }
+}
+
+.mechanism { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 1em; }
+.mechanism summary { font: 500 1rem/1.5 var(--sans); }
+.mechanism[open] summary { margin-bottom: 1rem; }
+.mechanism .comparison { margin-top: 1rem; }
+.face-labels { font: 500 0.825rem/1.5 var(--sans); margin-bottom: 0.45rem; }
+.comparison img { border-radius: 8px; }
+.comparison a { display: block; cursor: zoom-in; }
+
+/* The two rows repeat every three and four hours, respectively. */
+.timing {
+  width: 100%;
+  margin: 1.25rem 0;
+  table-layout: fixed;
+  border-spacing: 0;
+  font: 400 0.85rem/1.4 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.timing :is(td, th) { padding: 0; height: 2.25rem; }
+.timing th { font-weight: 500; }
+.timing th:first-child { width: 6rem; text-align: left; }
+.timing thead { color: var(--muted); }
+.timing tr > :last-child { background: var(--accent-soft); color: var(--accent); }
+.timing thead th:last-child { border-radius: 6px 6px 0 0; font-weight: 600; }
+.timing tr:last-child td:last-child { border-radius: 0 0 6px 6px; }
+.timing td::before {
+  content: "";
+  display: block;
+  margin: auto;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: 0.4;
+}
+/* Five live cells. Reflect the second stream so the paths converge. */
+.timing td[aria-label]::before {
+  --step: 6px;
+  width: calc(var(--step) - 1px);
+  height: calc(var(--step) - 1px);
+  color: var(--accent);
+  border-radius: 0;
+  opacity: 1;
+  background: transparent;
+  box-shadow: 0 calc(-1 * var(--step)), var(--step) 0,
+              calc(-1 * var(--step)) var(--step), 0 var(--step), var(--step) var(--step);
+}
+.timing tbody tr + tr td[aria-label]::before { transform: scaleX(-1); }
+@media (max-width: 640px) {
+  .story { padding-top: 2rem; font-size: 1.15rem; }
+  .instrument { font-size: 0.8rem; }
+  .crossing span { font-size: clamp(0.6875rem, 3.1vw, 0.875rem); }
+  .transport:not([hidden]) { padding: 0.4rem; gap: 0.65rem; }
+  .transport button { width: 4.25rem; }
+  .transport span { font-size: 0.72rem; }
+  .moments:not([hidden]) { padding: 0 0.4rem; }
+  .views span { font-size: 0.625rem; }
+  .opening figcaption { font-size: 1.12rem; }
+  .dial .moments button { font-size: 0.76rem; }
+  .timing { font-size: 0.75rem; }
+  .timing th:first-child { width: 4.25rem; }
+  .timing td[aria-label]::before { --step: 5px; }
+}
+/* On phones the shorter Watch Life label leaves more room for the zoom icon. */
+@media (max-width: 480px) {
+  .opening svg { right: auto; left: 0.65rem; }
+}
+@media (max-width: 390px) {
+  .timing { font-size: 0.6875rem; }
+  .timing th:first-child { width: 3.6rem; }
+  .timing td[aria-label]::before { --step: 4px; }
+}
