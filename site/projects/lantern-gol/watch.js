@@ -241,6 +241,33 @@ function chooseFilm(figure) {
   for (const link of figure.querySelectorAll("a")) link.href = video.src;
 }
 
+// The native controls would cover the bottom of the watch, so click to play.
+function clip(box) {
+  const video = box.querySelector("video");
+  const button = box.querySelector("button");
+  if (!video.canPlayType("video/mp4")) return;
+  video.controls = false;
+  button.hidden = false;
+  function toggle() {
+    if (video.controls) return;
+    if (!video.paused) return video.pause();
+    video.play().catch(error => {
+      if (error.name === "AbortError") return;
+      video.controls = true;
+      button.hidden = true;
+    });
+  }
+  function sync() {
+    box.classList.toggle("playing", !video.paused);
+    button.setAttribute("aria-label", (video.paused ? "Play" : "Pause") + " the e-ink video");
+  }
+  video.addEventListener("click", toggle);
+  button.addEventListener("click", toggle);
+  video.addEventListener("play", sync);
+  video.addEventListener("pause", sync);
+}
+
+clip(document.querySelector(".clip"));
 chooseFilm(document.getElementById("film"));
 hourChange(document.getElementById("hours"));
 innerDial(document.getElementById("first-watch"));

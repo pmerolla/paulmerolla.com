@@ -26,8 +26,23 @@
 .story figcaption { margin-top: 0.55rem; text-wrap: pretty; }
 .hardware { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; align-items: center; }
 .hardware > * { width: 100%; height: auto; display: block; border-radius: 10px; }
+/* The play button sits over the still, then gets out of the way. */
+.clip { position: relative; }
+.clip video { width: 100%; height: auto; display: block; border-radius: 10px; cursor: pointer; }
+.clip button {
+  position: absolute; inset: 0; margin: auto; width: 4.5rem; height: 4.5rem;
+  border: 0; border-radius: 50%; background: #ffcc81; cursor: pointer;
+}
+.clip button::before {
+  content: ""; display: block; width: 1.4rem; height: 1.6rem; margin: auto; translate: 0.15rem 0;
+  background: #07161c; clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.clip button:hover { background: #ffddaa; }
+.clip button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.clip.playing button { opacity: 0; pointer-events: none; }
+.clip.playing button:focus-visible { opacity: 1; }
 @media (max-width: 480px) { .hardware { grid-template-columns: 1fr; } }
-#eink figcaption { justify-content: center; text-align: center; }
+#eink figcaption { display: block; text-align: center; text-wrap: balance; }
 #film figcaption { text-wrap: balance; }
 #film video { width: 100%; height: auto; display: block; border-radius: 10px; background: #06141b; }
 /* Leave room for the sticky header and caption when jumping to the film. */
@@ -135,6 +150,16 @@
   font: 400 1.2rem/1.4 var(--serif);
 }
 .opening figcaption span { display: inline-block; }
+
+.end { display: flex; align-items: center; gap: 1.25rem; margin: 2.5rem 0 3rem; color: light-dark(#c9821c, #ffb946); }
+.end::before, .end::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: 0.45; }
+.end path { fill: currentColor; }
+.end path + path { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .end path { animation: blinker 2s step-end infinite; }
+  .end path + path { animation-delay: -1s; }
+}
+@keyframes blinker { 0% { opacity: 1; } 50% { opacity: 0; } }
 
 .mechanism { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 1em; }
 .mechanism summary { font: 500 1rem/1.5 var(--sans); }

@@ -65,11 +65,33 @@
 
     <p>Back in the pre-AI era, I spent an embarrassing amount of time building a working clock in Conway’s Game of Life (GoL). The hard part was squeezing the whole thing into 640 × 640 cells so you could see the clock and all its inner workings on one screen. I called it <a href="https://github.com/pmerolla/watch-life">Watch Life</a>. You can learn more about the design <a href="#original-design">below</a>.</p>
 
-    <p>Every so often, I’d test a new AI model to see if it could build a working timepiece in GoL. Typically, they struggled just to fit a few patterns together in such a tight space. Recent models, however, are powerful enough to make new and interesting designs.</p>
+    <p>Every so often, I’d test a new AI model to see if it could build a working timepiece in GoL. Typically, AI struggled just to fit a few patterns together in such a tight space. Recent models, however, are powerful enough to make new and interesting designs.</p>
 
-    <p>Starting with my design as an example, OpenAI’s GPT-6.2 Astra designed <em>Lantern</em>, a three-dial watch that fits in 466 × 624 cells.</p>
+    <p>Starting with my design as an example, OpenAI’s GPT-6.3 Astra designed <em>Lantern</em>, a three-dial watch that fits in 466 × 624 cells. The top dial is for hours, and the bottom two are for minutes (the left for tens and the right for ones).</p>
 
-    <p>My design uses glider guns to send control signals. Astra’s lets the timing of the guns do the counting. One glider passes above 12 every three hours, another every four. At noon they collide, leaving four blinkers in a ring called a <a href="https://conwaylife.com/wiki/Traffic_light">traffic light</a>. That ring <em>is</em> the hour marker.</p>
+    <figure id="simulator" hidden>
+      <div class="instrument">
+        <div class="stage">
+          <canvas tabindex="0" role="img" aria-label="Lantern running live. Gold rings mark the hour on the top dial and the minutes on the two lower dials."></canvas>
+          <button type="button">Zoom in</button>
+        </div>
+        <div class="moments" role="group" aria-label="Time and speed">
+          <button type="button" aria-pressed="true">Your time</button>
+          <button type="button" value="1">1×</button>
+          <button type="button" value="10">10×</button>
+          <button type="button" value="60">60×</button>
+        </div>
+        <div class="transport">
+          <button type="button">Pause</button>
+          <input type="range" min="0" max="719" value="0" aria-label="Set the time">
+          <span>12:00:00</span>
+        </div>
+      </div>
+      <figcaption><span>Watch Lantern run. This is the full design simulated in your browser and set to your local time. Click anywhere to zoom in.</span> <a href="lantern.rle" download>Download the pattern (RLE)</a></figcaption>
+    </figure>
+    <noscript><p><a href="lantern.rle" download>Download the pattern</a> to run it in a Life simulator such as Golly.</p></noscript>
+
+    <p>To tell the time, gliders meet at fixed points above each digit in each dial. For example, one glider passes above 12 every three hours, another every four. At noon they collide, leaving four blinkers in a ring called a <a href="https://conwaylife.com/wiki/Traffic_light">traffic light</a>. Very clever, and in my opinion a better design than my original one.</p>
 
     <figure id="collision">
       <div class="instrument">
@@ -107,11 +129,7 @@
       <figcaption aria-live="polite">At noon both gliders arrive together. The ring stays lit for an hour, until a third glider erases it.</figcaption>
     </figure>
 
-    <p>On the two minute dials, gliders meet at fixed points above each digit. The left dial counts by tens and the right by ones.</p>
-
-    <p>I asked GPT-6.3 Astra to make Lantern easier to read. On its own, it ran Life, studied images of the face and revised the code over and over. It shortened the glider paths and replaced the diagonal seconds display with a ring that jumps between two windows every 30 seconds. Then I asked for round minute dials, and it rerouted the gliders to make them fit.</p>
-
-    <p>And of course, it made a video to describe the design.</p>
+    <p>And of course, Astra made a video to show off its work.</p>
 
     <figure id="film">
       <video controls playsinline preload="none" loading="lazy" width="1920" height="1080"
@@ -127,42 +145,31 @@
       </figcaption>
     </figure>
 
-    <p>You can also watch it run. This is the full design, simulated live in your browser and set to your local time. Click anywhere on it to zoom in.</p>
-
-    <figure id="simulator" hidden>
-      <div class="instrument">
-        <div class="stage">
-          <canvas tabindex="0" role="img" aria-label="Lantern running live. Gold rings mark the hour on the top dial and the minutes on the two lower dials."></canvas>
-          <button type="button">Zoom in</button>
-        </div>
-        <div class="moments" role="group" aria-label="Time and speed">
-          <button type="button" aria-pressed="true">Your time</button>
-          <button type="button" value="1">1×</button>
-          <button type="button" value="10">10×</button>
-          <button type="button" value="60">60×</button>
-        </div>
-        <div class="transport">
-          <button type="button">Pause</button>
-          <input type="range" min="0" max="719" value="0" aria-label="Set the time">
-          <span>12:00:00</span>
-        </div>
-      </div>
-      <figcaption><span>Drag the slider to jump to any minute.</span> <a href="lantern.rle" download>Download the pattern (RLE)</a></figcaption>
-    </figure>
-    <noscript><p><a href="lantern.rle" download>Download the pattern</a> to run it in a Life simulator such as Golly.</p></noscript>
-
-    <p>I even had it run the entire simulation on an FPGA in real time and drive an e‑ink display (more on this in a follow-up)!</p>
+    <p>I even had it run the entire simulation on an FPGA in real time and drive an e‑ink display. More on this in a follow-up!</p>
 
     <figure id="eink">
       <div class="hardware">
-        <video controls muted loop playsinline preload="none" width="1072" height="1680" poster="lantern-eink.webp" aria-label="Lantern running on an e-ink display in a 3D printed case">
-          <source src="lantern-eink.mp4" type="video/mp4">
-          <a href="lantern-eink.mp4">Watch Lantern on the e-ink display</a>
-        </video>
+        <div class="clip">
+          <video controls muted loop playsinline preload="none" width="1072" height="1680" poster="lantern-eink.webp" aria-label="Lantern running on an e-ink display in a 3D printed case">
+            <source src="lantern-eink.mp4" type="video/mp4">
+            <a href="lantern-eink.mp4">Watch Lantern on the e-ink display</a>
+          </video>
+          <button type="button" aria-label="Play the e-ink video" hidden></button>
+        </div>
         <img src="modos-board.webp" width="680" height="772" loading="lazy" alt="Front of the green Modos Glider circuit board, with a Spartan-6 FPGA near the bottom center">
       </div>
-      <figcaption><span>Lantern running in real time on an FPGA and e‑ink display with a 3D printed prototype case.</span> <span>Board photo: <a href="https://github.com/Modos-Labs/Glider">Modos</a></span></figcaption>
+      <figcaption>Running the Lantern GoL simulation in real time (30 fps) on an FPGA driving an e‑ink display. The time shows 6:34. The enclosure is 3D printed, and this is a rough prototype for fitting dimensions. Board photo: <a href="https://github.com/Modos-Labs/Glider">Modos</a>, with the FPGA that drives the e‑ink display.</figcaption>
     </figure>
+
+    <p>Well, I can finally knock this project off my bucket list. To say the least, I’m impressed with the progress of these AI models, and I look forward to creating more things off the beaten path.</p>
+
+    <!-- A traffic light, the ring that marks the time on Lantern, in its two phases. -->
+    <div class="end" role="separator" aria-label="End of story">
+      <svg viewBox="-4 -4 9 9" width="36" height="36" aria-hidden="true">
+        <path d="M-1-3h3v1h-3zM-1 3h3v1h-3zM-3-1h1v3h-1zM3-1h1v3H3z"/>
+        <path d="M0-4h1v3H0zM0 2h1v3H0zM-4 0h3v1h-3zM2 0h3v1H2z"/>
+      </svg>
+    </div>
 
     <details class="mechanism">
       <summary>Why every twelve hours?</summary>
@@ -198,18 +205,6 @@
       <p>The other eleven intersections use the same two periods. Shifting the arrival times gives each numeral its own hour.</p>
 
       <p>The FPGA driving my screen has no idea what time it is. It just applies Life’s rules 30 times a second. In simulation, all 720 minutes came up in order. After 12 hours and 1,296,000 steps, every cell was back where it started.</p>
-    </details>
-
-    <details class="mechanism">
-      <summary>Compare the two versions of Lantern</summary>
-      <figure class="comparison">
-        <div class="face-labels"><span>First version · GPT-6.2</span><span>Final version · GPT-6.3</span></div>
-        <a href="lantern-faces.png">
-          <img src="lantern-faces.png" loading="lazy" width="2836" height="1872" alt="At 3:47:35, the first version has diagonal glider tracks between the dials. The final version has two circular minute dials and two windows marked 00 and 30.">
-        </a>
-        <figcaption>Both watches at 3:47:35, with three pixels per cell. On the right, the smaller minute dial holds six digits and the larger one holds ten. The ring over 30 marks the second half of the minute.</figcaption>
-      </figure>
-      <p>On the lower right dial, there’s a pause between one ring disappearing and the next forming. Astra 6.3 split the ten digits into two groups so the gliders had less distance to travel. Over 12 simulated hours, the average pause fell from 14 seconds to 5.</p>
     </details>
 
     <details class="mechanism" id="original-design">
