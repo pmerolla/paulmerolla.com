@@ -125,7 +125,7 @@ function innerDial(figure) {
 }
 
 // A small patch of B3/S23, with (0, 0) at the center of the 12 o'clock marker.
-// Coordinates are from Lantern Round, 56 generations before each hour.
+// Coordinates are from Lantern, 56 generations before each hour.
 function collision(figure) {
   const row = [[-12,-13], [-11,-12], [-13,-11], [-12,-11], [-11,-11]];
   const column = [[12,-17], [11,-16], [11,-15], [12,-15], [13,-15]];
@@ -245,3 +245,16 @@ chooseFilm(document.getElementById("film"));
 hourChange(document.getElementById("hours"));
 innerDial(document.getElementById("first-watch"));
 collision(document.getElementById("collision"));
+
+// Open the original design when a link points to it.
+function openOriginal() {
+  if (location.hash !== "#original-design") return;
+  const section = document.getElementById("original-design");
+  section.open = true;
+  section.scrollIntoView();
+}
+for (const link of document.querySelectorAll('a[href="#original-design"]')) {
+  link.addEventListener("click", () => { document.getElementById("original-design").open = true; });
+}
+addEventListener("hashchange", openOriginal);
+openOriginal();

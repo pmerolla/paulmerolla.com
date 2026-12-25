@@ -116,7 +116,7 @@ main > .wrap + .wrap { margin-top: 2.75rem; }
 }
 .project-entry + .project-entry { margin-top: 2rem; }
 .project-entry img { width: 100%; border-radius: 10px; }
-/* Frame Lantern Round alone on wide screens and both watches on phones. */
+/* Frame Lantern alone on wide screens and both watches on phones. */
 .project-entry .watch-cover { aspect-ratio: 4 / 5; object-fit: cover; object-position: right; }
 .project-entry h2 { font: 500 2.1rem/1.18 var(--serif); text-wrap: balance; margin: 0.7rem 0; }
 .project-entry p { font: 400 1.2rem/1.5 var(--serif); margin: 1rem 0; text-wrap: pretty; }

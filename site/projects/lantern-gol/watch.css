@@ -24,6 +24,10 @@
 
 .story figure { margin: 1.5rem 0; }
 .story figcaption { margin-top: 0.55rem; text-wrap: pretty; }
+.hardware { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; align-items: center; }
+.hardware > * { width: 100%; height: auto; display: block; border-radius: 10px; }
+@media (max-width: 480px) { .hardware { grid-template-columns: 1fr; } }
+#eink figcaption { justify-content: center; text-align: center; }
 #film figcaption { text-wrap: balance; }
 #film video { width: 100%; height: auto; display: block; border-radius: 10px; background: #06141b; }
 /* Leave room for the sticky header and caption when jumping to the film. */
@@ -85,6 +89,16 @@
 .crossing[data-hour="13"] .clear { display: block; }
 .crossing[data-hour="3"] .four, .crossing[data-hour="4"] .three { opacity: 0.64; }
 
+/* The live simulation. */
+.stage { position: relative; height: min(56rem, 82svh); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: zoom-in; }
+.stage.zoomed canvas { cursor: grab; touch-action: none; }
+.stage.zoomed canvas:active { cursor: grabbing; }
+.stage button { position: absolute; top: 0.6rem; right: 0.6rem; padding: 0 0.85rem; background: #132a32e0; }
+.stage button:hover { background: #213b43; }
+#simulator .moments { padding-top: 0.5rem; }
+#simulator .transport span { font-variant-numeric: tabular-nums; min-width: 4.2rem; text-align: right; }
+
 /* A still of the whole watch beside the filmed inner dial. */
 .views, .face-labels {
   display: grid;
@@ -106,7 +120,6 @@
 .dial .transport span { font-variant-numeric: tabular-nums; }
 #minute-caption a { white-space: nowrap; }
 
-.story .opening { margin-inline: max(-4rem, 50% - 50vw + 1.25rem); }
 .opening a { display: block; position: relative; cursor: zoom-in; text-decoration: none; }
 /* Each name sits over the center of its dial at the same scale per cell. */
 .opening .views { grid-template-columns: 9fr 7fr; padding: 0.9rem 0 0; }
@@ -122,9 +135,6 @@
   font: 400 1.2rem/1.4 var(--serif);
 }
 .opening figcaption span { display: inline-block; }
-@media (max-height: 740px) {
-  .story .opening { margin-inline: 0; }
-}
 
 .mechanism { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 1em; }
 .mechanism summary { font: 500 1rem/1.5 var(--sans); }
@@ -176,6 +186,7 @@
 @media (max-width: 640px) {
   .story { padding-top: 2rem; font-size: 1.15rem; }
   .instrument { font-size: 0.8rem; }
+  .stage { height: min(133vw, 78svh); }
   .crossing span { font-size: clamp(0.6875rem, 3.1vw, 0.875rem); }
   .transport:not([hidden]) { padding: 0.4rem; gap: 0.65rem; }
   .transport button { width: 4.25rem; }
