@@ -63,11 +63,13 @@
       <figcaption><span>The human-designed clock (left) took about a year.</span> <span>AI built one in a few hours (right).</span> <span>Both read 11:59.</span></figcaption>
     </figure>
 
-    <p>Back in the pre-AI era, I spent an embarrassing amount of time building a working clock in Conway’s Game of Life (GoL). The hard part was squeezing the whole thing into 640 × 640 cells so you could see the clock and all its inner workings on one screen. I called it <a href="https://github.com/pmerolla/watch-life">Watch Life</a>. You can learn more about the design <a href="#original-design">below</a>.</p>
+    <p>Back in the pre-AI era, I spent an embarrassing amount of time building a working clock in Conway’s Game of Life (GoL). The hard part was fitting the design into a 640 × 640 grid so you could read the time while still seeing the underlying mechanisms. I called it <a href="https://github.com/pmerolla/watch-life">Watch Life</a>. You can learn more about the clock <a href="#original-design">below</a>.</p>
 
-    <p>Every so often, I’d test a new AI model to see if it could build a working timepiece in GoL. Typically, AI struggled just to fit a few patterns together in such a tight space. Recent models, however, are powerful enough to make new and interesting designs.</p>
+    <p>Every so often, I’d test a new AI model to see if it was capable of building a GoL timepiece. Typically, the models struggled with the tight space constraints. Like real mechanical watches, the physics of GoL is unforgiving.</p>
 
-    <p>Starting with my design as an example, OpenAI’s GPT-6.3 Astra designed <em>Lantern</em>, a three-dial watch that fits in 466 × 624 cells. The top dial is for hours, and the bottom two are for minutes (the left for tens and the right for ones).</p>
+    <p>However, it may come as no surprise that recent frontier models are up to the task.</p>
+
+    <p>Starting with my design as an example, OpenAI’s GPT-6.3 Astra designed <em>Lantern</em>, a watch that fits in 466 × 624 cells. It organized the design into three dials, which I quite like. The top dial is for hours, and the bottom two are for minutes (left for tens and right for ones).</p>
 
     <figure id="simulator" hidden>
       <div class="instrument">
@@ -87,11 +89,11 @@
           <span>12:00:00</span>
         </div>
       </div>
-      <figcaption><span>Watch Lantern run. This is the full design simulated in your browser and set to your local time. Click anywhere to zoom in.</span> <a href="lantern.rle" download>Download the pattern (RLE)</a></figcaption>
+      <figcaption><span>Lantern running in your browser and set to your local time. Note that the orange highlights are for visual effect and not part of the GoL simulation. Click anywhere to zoom in.</span> <a href="lantern.rle" download>Download the pattern (RLE)</a></figcaption>
     </figure>
     <noscript><p><a href="lantern.rle" download>Download the pattern</a> to run it in a Life simulator such as Golly.</p></noscript>
 
-    <p>To tell the time, gliders meet at fixed points above each digit in each dial. For example, one glider passes above 12 every three hours, another every four. At noon they collide, leaving four blinkers in a ring called a <a href="https://conwaylife.com/wiki/Traffic_light">traffic light</a>. Very clever, and in my opinion a better design than my original one.</p>
+    <p>To tell the time, gliders meet at fixed points above each digit in each dial. For example, one glider passes above 12 every three hours, another every four. At 12 they collide, leaving four blinkers in a ring called a <a href="https://conwaylife.com/wiki/Traffic_light">traffic light</a>. In my opinion, the design is very clever and more visually appealing than my original one.</p>
 
     <figure id="collision">
       <div class="instrument">
@@ -161,7 +163,7 @@
       <figcaption>Running the Lantern GoL simulation in real time (30 fps) on an FPGA driving an e‑ink display. The time shows 6:34. The enclosure is 3D printed, and this is a rough prototype for fitting dimensions. Board photo: <a href="https://github.com/Modos-Labs/Glider">Modos</a>, with the FPGA that drives the e‑ink display.</figcaption>
     </figure>
 
-    <p>Well, I can finally knock this project off my bucket list. To say the least, I’m impressed with the progress of these AI models, and I look forward to creating more things off the beaten path.</p>
+    <p>I’ve wanted to redesign this clock for a few years, and now I can finally knock it off my bucket list. I’m quite happy with the result, and I’m glad I waited for AI to get good enough to help. Looking forward to creating more things off the beaten path.</p>
 
     <!-- A traffic light, the ring that marks the time on Lantern, in its two phases. -->
     <div class="end" role="separator" aria-label="End of story">
