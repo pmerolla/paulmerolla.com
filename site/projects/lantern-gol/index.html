@@ -60,7 +60,7 @@
         </svg>
         <img src="watch-life-and-lantern.webp" width="1280" height="688" fetchpriority="high" alt="Watch Life on the left marks 11 with a stream of gold gliders and the minutes with a nearly full diamond. On the right, Lantern lights up 11, 5 and 9 on three circular dials. The ring over 30 marks the second half of the minute.">
       </a>
-      <figcaption><span>The human-designed clock (left) took about a year.</span> <span>AI built one in a few hours (right).</span> <span>Both read 11:59.</span></figcaption>
+      <figcaption><span>The human-designed clock (left) took about a year.</span> <span>AI built one in a few days (right).</span> <span>Both read 11:59.</span></figcaption>
     </figure>
 
     <p>Back in the pre-AI era, I spent an embarrassing amount of time building a working clock in Conway’s Game of Life (GoL). The hard part was fitting the design into a 640 × 640 grid so you could read the time while still seeing the underlying mechanisms. I called it <a href="https://github.com/pmerolla/watch-life">Watch Life</a>. You can learn more about the clock <a href="#original-design">below</a>.</p>
@@ -147,7 +147,7 @@
       </figcaption>
     </figure>
 
-    <p>I even had it run the entire simulation on an FPGA in real time and drive an e‑ink display. More on this in a follow-up!</p>
+    <p>Now with the GoL pattern out of the way, I have more time to tackle my more ambitious goal of turning this into a physical clock. It uses an FPGA to simulate the board state in real time (30 fps) and then drive an e‑ink display. More on this in a follow-up, but so far I’ve got an initial prototype working!</p>
 
     <figure id="eink">
       <div class="hardware">
