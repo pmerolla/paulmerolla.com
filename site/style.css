@@ -90,7 +90,7 @@ main > .wrap + .wrap { margin-top: 2.75rem; }
 .timeline strong { font-weight: 500; }
 .timeline p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.95rem; }
 
-/* News and personal projects */
+/* News and projects */
 .post { display: grid; grid-template-columns: 180px 1fr; gap: 1.75rem; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
 .post:last-child { border-bottom: 0; }
 .post img { border-radius: 8px; width: 180px; aspect-ratio: 1; object-fit: cover; background: #fff; }
